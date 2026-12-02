@@ -5006,3 +5006,126 @@ main:focus {
     display: none;
   }
 }
+
+/* Give Poly a clear silhouette, with independent, gentle movement around it. */
+.welcome-scene {
+  height: 580px;
+}
+.welcome-scene .scene-center {
+  top: 45%;
+}
+.welcome-scene .mascot-hello {
+  top: calc(45% + 155px);
+  bottom: auto;
+  left: calc(50% - 175px);
+}
+.welcome-scene .note-study {
+  top: 42px;
+}
+.welcome-scene .note-health {
+  top: 116px;
+  right: 0;
+}
+.welcome-scene .note-schedule {
+  bottom: 55px;
+  right: 0;
+}
+.welcome-scene .scene-label {
+  bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-scene .scene-center > .mascot {
+    animation: welcome-poly-float 6.5s ease-in-out infinite;
+  }
+  .welcome-scene .floating-note {
+    animation: welcome-note-float 8s ease-in-out infinite;
+  }
+  .welcome-scene .note-schedule {
+    animation-delay: -3s;
+  }
+  .welcome-scene .note-health {
+    animation-delay: -5s;
+  }
+  .welcome-scene .mascot-hello {
+    animation: welcome-hello-float 7s ease-in-out -2s infinite;
+  }
+  .welcome-scene .scene-spark {
+    animation: welcome-star-glow 5s ease-in-out infinite;
+  }
+  .welcome-scene .spark-two {
+    animation-delay: -2.5s;
+  }
+}
+@keyframes welcome-poly-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes welcome-note-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes welcome-hello-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes welcome-star-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    scale: 0.9;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@media (min-width: 761px) and (max-width: 1200px) {
+  .welcome-scene {
+    margin-bottom: 90px;
+  }
+  .welcome-scene .note-schedule {
+    bottom: -25px;
+  }
+  .welcome-scene .scene-label {
+    bottom: -75px;
+  }
+}
+@media (max-width: 760px) {
+  .welcome-scene {
+    height: 480px;
+    margin-bottom: 76px;
+  }
+  .welcome-scene .note-study {
+    top: 8px;
+    left: 0;
+  }
+  .welcome-scene .note-health {
+    display: none;
+  }
+  .welcome-scene .mascot-hello {
+    top: 346px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+  }
+  .welcome-scene .note-schedule {
+    bottom: -24px;
+  }
+  .welcome-scene .scene-label {
+    bottom: -64px;
+  }
+}
