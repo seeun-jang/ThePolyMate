@@ -36,6 +36,10 @@ test("Christmas text palette meets 4.5:1 contrast on its UI surfaces", () => {
     ["accent", "accent-soft"],
     ["green", "hero"],
     ["gold", "hero"],
+    ["holiday-cream", "green"],
+    ["holiday-soft", "green"],
+    ["holiday-cream", "holiday-hover"],
+    ["holiday-soft", "holiday-hover"],
   );
   for (const [fg, bg] of pairs) {
     const a = luminance(colors[fg] || fg),

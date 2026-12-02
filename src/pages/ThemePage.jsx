@@ -39,7 +39,7 @@ const themes = [
     en: "COZY CHRISTMAS",
     text: "크림빛 공간에 딥레드와 포레스트그린. 산타 Poly와 조용한 눈이 전하는 포근한 겨울 인사.",
     icon: TreePine,
-    colors: ["#982f3d", "#285744", "#c5ad70", "#fbf6ec"],
+    colors: ["#990b13", "#173f29", "#d5be82", "#e7e0ca"],
   },
 ];
 export default function ThemePage({ theme, onChange }) {
