@@ -93,7 +93,7 @@ export default function App() {
           : data.theme === "drive"
             ? "#f2f7f5"
             : data.theme === "christmas"
-              ? "#fbf6ec"
+              ? "#e7e0ca"
               : "#f7f8fc",
       );
   }, [route.path, data.theme]);

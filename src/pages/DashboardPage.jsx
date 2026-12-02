@@ -152,6 +152,11 @@ export default function DashboardPage({ data, update, notify, openModal }) {
           </div>
         </div>
         <div className="hero-mascot">
+          {data.theme === "christmas" && (
+            <div className="christmas-hero-snow" aria-hidden="true">
+              <span />
+            </div>
+          )}
           <span className="hero-bubble">
             작은 한 걸음도
             <br />
