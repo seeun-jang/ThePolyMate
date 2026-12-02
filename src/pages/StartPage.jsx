@@ -52,8 +52,8 @@ export default function StartPage({ onGuest, name }) {
           <div className="scene-center">
             <div className="scene-halo" />
             <Mascot />
-            <span className="mascot-hello">안녕, 나는 Poly!</span>
           </div>
+          <span className="mascot-hello">안녕, 나는 Poly!</span>
           <div className="floating-note note-study">
             <span className="note-icon rose">
               <CategoryGlyph name="study" size={24} />
