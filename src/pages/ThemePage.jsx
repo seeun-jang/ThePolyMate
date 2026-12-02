@@ -52,7 +52,7 @@ export default function ThemePage({ theme, onChange }) {
             오늘의 기분을 담은 공간 <span className="greeting-spark">✦</span>
           </h1>
           <p className="muted">
-            나를 닮은 색으로 바꿔보세요. 모든 페이지에 함께 적용돼요.
+            나를 닮은 색으로 바꿔보세요. 내 공간에 함께 적용돼요.
           </p>
         </div>
       </div>

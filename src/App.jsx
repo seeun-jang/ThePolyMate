@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, X, AlertCircle } from "lucide-react";
 import { readData, saveData, defaultData, today } from "./lib/model.js";
 import { navigate, useRoute } from "./lib/hooks.js";
+import { pageTheme } from "./lib/theme.js";
 import Layout from "./components/Layout.jsx";
 import { ChristmasContext, ChristmasSnow } from "./components/Christmas.jsx";
 import { ScheduleModal, CollectionModal } from "./components/Collections.jsx";
@@ -39,6 +40,7 @@ export default function App() {
   const toastTimer = useRef(null),
     returnFocus = useRef(null),
     route = useRoute();
+  const activeTheme = pageTheme(data.theme, route.path);
   const update = useCallback((change) => setData(change), []);
   const openModal = useCallback((kind) => {
     returnFocus.current = document.activeElement;
@@ -88,15 +90,15 @@ export default function App() {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute(
         "content",
-        data.theme === "space"
+        activeTheme === "space"
           ? "#151724"
-          : data.theme === "drive"
+          : activeTheme === "drive"
             ? "#f2f7f5"
-            : data.theme === "christmas"
+            : activeTheme === "christmas"
               ? "#e7e0ca"
               : "#f7f8fc",
       );
-  }, [route.path, data.theme]);
+  }, [route.path, activeTheme]);
   useEffect(() => {
     setModal(null);
     document.getElementById("main-content")?.focus({ preventScroll: true });
@@ -169,9 +171,9 @@ export default function App() {
     );
   }
   return (
-    <ChristmasContext.Provider value={data.theme === "christmas"}>
-      <div className="polymate" data-theme={data.theme}>
-        {data.theme === "christmas" && <ChristmasSnow />}
+    <ChristmasContext.Provider value={activeTheme === "christmas"}>
+      <div className="polymate" data-theme={activeTheme}>
+        {activeTheme === "christmas" && <ChristmasSnow />}
         {storageError && (
           <div className="storage-warning" role="alert">
             <AlertCircle size={18} />
