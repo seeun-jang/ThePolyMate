@@ -20,6 +20,39 @@ const memoryStorage = (values) => ({
   },
 });
 
+test("Christmas and existing themes round-trip without changing any records or legacy keys", () => {
+  const records = {
+    ...defaultData(),
+    name: "세은",
+    schedules: [
+      { id: "s1", text: "기말 과제", date: today(), time: "10:00", done: true },
+    ],
+    diary: [
+      {
+        id: "d1",
+        text: "소중한 기록",
+        mood: "happy",
+        createdAt: "2026-11-21T03:00:00Z",
+      },
+    ],
+    ideas: [{ id: "i1", text: "영감", createdAt: "2026-11-21T03:00:00Z" }],
+    trips: [{ id: "t1", text: "겨울 여행", createdAt: "2026-11-21T03:00:00Z" }],
+    health: { date: today(), checked: ["water", "rest"] },
+    chats: { study: [{ id: "c1", role: "user", text: "React" }], health: [] },
+  };
+  records.tasks[0].done = true;
+  const values = { polyTheme: "space", unrelated: "keep me" };
+  for (const theme of ["home", "drive", "space", "christmas", "home"]) {
+    const expected = { ...records, theme };
+    assert.equal(saveData(memoryStorage(values), expected), true);
+    const loaded = readData(memoryStorage(values));
+    assert.equal(loaded.warning, "");
+    assert.deepEqual(loaded.data, expected);
+    assert.equal(values.polyTheme, "space");
+    assert.equal(values.unrelated, "keep me");
+  }
+});
+
 test("migrates legacy data without deleting legacy keys", () => {
   const values = {
     polyUserName: "세은",

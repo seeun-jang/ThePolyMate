@@ -104,7 +104,7 @@ export default function StartPage({ onGuest, name }) {
             <CategoryGlyph name="themes" size={24} />
           </span>
           <span>
-            <strong>나를 닮은 세 가지 테마</strong>
+            <strong>나를 닮은 네 가지 테마</strong>
             <small>오늘의 기분에 맞는 공간</small>
           </span>
         </div>

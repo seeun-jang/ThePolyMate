@@ -1,9 +1,24 @@
-import { useEffect, useId, useRef } from "react";
+import { useContext, useEffect, useId, useRef } from "react";
 import { X, Check, Sparkles } from "lucide-react";
 import { CategoryGlyph } from "./Icons.jsx";
+import { ChristmasContext, SantaAccessories } from "./Christmas.jsx";
 
 export const asset = (name) => `${import.meta.env.BASE_URL}images/${name}`;
-export function Mascot({ className = "" }) {
+export function Mascot({ className = "", christmas }) {
+  const seasonal = useContext(ChristmasContext);
+  if (christmas ?? seasonal)
+    return (
+      <svg
+        className={`mascot christmas-mascot ${className}`}
+        viewBox="0 0 512 512"
+        role="img"
+        aria-label="산타 모자와 하얀 수염을 한 코기 메이트 Poly"
+        focusable="false"
+      >
+        <image href={asset("corgi.png")} width="512" height="512" />
+        <SantaAccessories />
+      </svg>
+    );
   return (
     <img
       className={`mascot ${className}`}

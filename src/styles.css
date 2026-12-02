@@ -203,6 +203,137 @@ main:focus {
   --slate-bg: #2b3047;
   --focus: #c2a5f4;
 }
+.polymate[data-theme="christmas"] {
+  --bg: #fbf6ec;
+  --surface: #fffdf8;
+  --soft: #f4eee2;
+  --text: #303b32;
+  --muted: #656451;
+  --placeholder: #676353;
+  --line: #ded5c4;
+  --accent: #982f3d;
+  --accent-hover: #7c2230;
+  --accent-soft: #f8e8e6;
+  --accent-light: #af5260;
+  --hero: #f2ebda;
+  --hero-deep: #e4d7b8;
+  --shadow: 0 8px 28px #5b432008;
+  --rose: #982f3d;
+  --rose-bg: #f8e8e6;
+  --blue: #365d70;
+  --blue-bg: #eaf1f1;
+  --gold: #795b22;
+  --gold-bg: #f4ecd8;
+  --purple: #70516c;
+  --purple-bg: #f2eaf0;
+  --green: #285744;
+  --green-bg: #e9f1e8;
+  --slate: #505f50;
+  --slate-bg: #ecf0e9;
+  --focus: #285744;
+  position: relative;
+  isolation: isolate;
+}
+/* Snow lives behind the interface, never over text, controls or dialogs. */
+[data-theme="christmas"] > .app-content {
+  position: relative;
+  z-index: 1;
+}
+.christmas-mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.christmas-welcome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding: 15px 22px;
+  border: 1px solid #ded5c4;
+  border-radius: 16px;
+  background: #f2ebda;
+  color: #285744;
+}
+.christmas-welcome > svg {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.christmas-welcome p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.christmas-welcome .eyebrow {
+  color: #795b22;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 3px;
+}
+.christmas-welcome-star {
+  margin-left: auto;
+  color: #795b22;
+  font-size: 2rem;
+}
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.christmas-snow > i {
+  position: absolute;
+  left: var(--snow-x);
+  top: -10px;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px #c5ad7040;
+  opacity: 0.7;
+  animation: christmas-snowfall var(--snow-duration) var(--snow-delay) linear
+    infinite;
+}
+.christmas-snow[data-paused="true"] > i {
+  animation-play-state: paused;
+}
+@keyframes christmas-snowfall {
+  from {
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    transform: translate3d(22px, calc(100vh + 20px), 0);
+  }
+}
+@media (max-width: 760px) {
+  .christmas-snow > i:nth-child(n + 7) {
+    display: none;
+  }
+  .christmas-welcome {
+    padding: 13px 15px;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .christmas-welcome > svg {
+    width: 32px;
+    height: 32px;
+  }
+  .christmas-welcome-star {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .christmas-snow {
+    display: none;
+  }
+  .christmas-snow > i {
+    animation: none;
+  }
+}
 [data-theme="space"] input[type="date"],
 [data-theme="space"] input[type="time"] {
   color-scheme: dark;
@@ -2261,7 +2392,7 @@ main:focus {
 }
 .theme-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 .theme-choice {
@@ -2360,6 +2491,59 @@ main:focus {
 }
 .preview-space {
   background: linear-gradient(140deg, #24263e, #373052);
+}
+.preview-christmas {
+  background: linear-gradient(140deg, #eee2c7, #dce8dc);
+}
+.preview-christmas .preview-window {
+  background: #fffdf8;
+  border-color: #c5ad70;
+}
+.preview-christmas .preview-sidebar span:first-child {
+  background: #982f3d;
+}
+.preview-christmas .preview-scenery > span {
+  position: absolute;
+  right: 12px;
+  bottom: -9px;
+  width: 72px;
+  height: 100px;
+  background: #285744;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: rotate(-8deg);
+}
+.preview-christmas .preview-scenery > i {
+  position: absolute;
+  right: 44px;
+  bottom: 88px;
+  width: 18px;
+  height: 18px;
+  background: #c5ad70;
+  clip-path: polygon(
+    50% 0,
+    61% 35%,
+    100% 35%,
+    69% 57%,
+    80% 100%,
+    50% 73%,
+    20% 100%,
+    31% 57%,
+    0 35%,
+    39% 35%
+  );
+}
+.preview-christmas .preview-scenery > b {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  width: 36px;
+  height: 30px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 43%, #c5ad70 43% 57%, transparent 57%),
+    linear-gradient(transparent 34%, #c5ad70 34% 48%, transparent 48%), #982f3d;
+  transform: rotate(-9deg);
 }
 .preview-window {
   display: flex;

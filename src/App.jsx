@@ -3,6 +3,7 @@ import { CheckCircle2, X, AlertCircle } from "lucide-react";
 import { readData, saveData, defaultData, today } from "./lib/model.js";
 import { navigate, useRoute } from "./lib/hooks.js";
 import Layout from "./components/Layout.jsx";
+import { ChristmasContext, ChristmasSnow } from "./components/Christmas.jsx";
 import { ScheduleModal, CollectionModal } from "./components/Collections.jsx";
 import StartPage from "./pages/StartPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -91,7 +92,9 @@ export default function App() {
           ? "#151724"
           : data.theme === "drive"
             ? "#f2f7f5"
-            : "#f7f8fc",
+            : data.theme === "christmas"
+              ? "#fbf6ec"
+              : "#f7f8fc",
       );
   }, [route.path, data.theme]);
   useEffect(() => {
@@ -166,47 +169,52 @@ export default function App() {
     );
   }
   return (
-    <div className="polymate" data-theme={data.theme}>
-      {storageError && (
-        <div className="storage-warning" role="alert">
-          <AlertCircle size={18} />
-          <span>{storageError}</span>
-          <button
-            className="icon-button"
-            aria-label="저장 안내 닫기"
-            onClick={() => setStorageError("")}
-          >
-            <X size={17} />
-          </button>
+    <ChristmasContext.Provider value={data.theme === "christmas"}>
+      <div className="polymate" data-theme={data.theme}>
+        {data.theme === "christmas" && <ChristmasSnow />}
+        {storageError && (
+          <div className="storage-warning" role="alert">
+            <AlertCircle size={18} />
+            <span>{storageError}</span>
+            <button
+              className="icon-button"
+              aria-label="저장 안내 닫기"
+              onClick={() => setStorageError("")}
+            >
+              <X size={17} />
+            </button>
+          </div>
+        )}
+        <div className="app-content" inert={Boolean(modal)}>
+          {page}
         </div>
-      )}
-      <div inert={Boolean(modal)}>{page}</div>
-      {modal === "schedule" && (
-        <ScheduleModal
-          items={data.schedules}
-          update={update}
-          notify={notify}
-          onClose={closeModal}
-        />
-      )}
-      {["diary", "ideas", "trips"].includes(modal) && (
-        <CollectionModal
-          kind={modal}
-          items={data[modal]}
-          update={update}
-          notify={notify}
-          onClose={closeModal}
-        />
-      )}
-      {toast && (
-        <div className="toast" role="status">
-          <CheckCircle2 size={19} />
-          <span>{toast}</span>
-          <button aria-label="알림 닫기" onClick={() => setToast("")}>
-            <X size={16} />
-          </button>
-        </div>
-      )}
-    </div>
+        {modal === "schedule" && (
+          <ScheduleModal
+            items={data.schedules}
+            update={update}
+            notify={notify}
+            onClose={closeModal}
+          />
+        )}
+        {["diary", "ideas", "trips"].includes(modal) && (
+          <CollectionModal
+            kind={modal}
+            items={data[modal]}
+            update={update}
+            notify={notify}
+            onClose={closeModal}
+          />
+        )}
+        {toast && (
+          <div className="toast" role="status">
+            <CheckCircle2 size={19} />
+            <span>{toast}</span>
+            <button aria-label="알림 닫기" onClick={() => setToast("")}>
+              <X size={16} />
+            </button>
+          </div>
+        )}
+      </div>
+    </ChristmasContext.Provider>
   );
 }

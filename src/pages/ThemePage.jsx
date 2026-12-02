@@ -1,4 +1,11 @@
-import { Check, Sun, Compass, MoonStar, Sparkles } from "lucide-react";
+import {
+  Check,
+  Sun,
+  Compass,
+  MoonStar,
+  Sparkles,
+  TreePine,
+} from "lucide-react";
 import { Mascot } from "../components/UI.jsx";
 
 const themes = [
@@ -25,6 +32,14 @@ const themes = [
     text: "깊은 밤과 은은한 별빛. 차분하게 나에게 집중하고 싶은 순간.",
     icon: MoonStar,
     colors: ["#b9a4ff", "#8eb8df", "#dfb8ce", "#80bcb7"],
+  },
+  {
+    id: "christmas",
+    label: "🎄 Christmas Special",
+    en: "COZY CHRISTMAS",
+    text: "크림빛 공간에 딥레드와 포레스트그린. 산타 Poly와 조용한 눈이 전하는 포근한 겨울 인사.",
+    icon: TreePine,
+    colors: ["#982f3d", "#285744", "#c5ad70", "#fbf6ec"],
   },
 ];
 export default function ThemePage({ theme, onChange }) {
@@ -77,7 +92,7 @@ export default function ThemePage({ theme, onChange }) {
                 </div>
                 <div className="preview-body">
                   <div className="preview-title">
-                    <Mascot />
+                    <Mascot christmas={id === "christmas"} />
                     <i />
                     <span />
                   </div>
