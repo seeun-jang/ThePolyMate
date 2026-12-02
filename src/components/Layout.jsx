@@ -2,6 +2,7 @@ import { LogOut, Sparkles } from "lucide-react";
 import { Brand, Credits, Mascot } from "./UI.jsx";
 import { CategoryGlyph } from "./Icons.jsx";
 import { useClock } from "../lib/hooks.js";
+import { ChristmasWelcome } from "./Christmas.jsx";
 
 export default function Layout({ data, route, openModal, children, onLogout }) {
   const now = useClock();
@@ -127,6 +128,7 @@ export default function Layout({ data, route, openModal, children, onLogout }) {
           </div>
         </header>
         <main id="main-content" tabIndex={-1}>
+          {data.theme === "christmas" && <ChristmasWelcome />}
           {children}
         </main>
         <Credits />

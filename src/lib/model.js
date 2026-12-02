@@ -1,5 +1,5 @@
 export const STORAGE_KEY = "polymate.react.v1";
-export const THEMES = ["home", "drive", "space"];
+export const THEMES = ["home", "drive", "space", "christmas"];
 export const uid = () =>
   globalThis.crypto?.randomUUID?.() ||
   `${Date.now()}-${Math.random().toString(36).slice(2)}`;
