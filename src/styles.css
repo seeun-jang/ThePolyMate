@@ -5010,14 +5010,15 @@ main:focus {
 /* Give Poly a clear silhouette, with independent, gentle movement around it. */
 .welcome-scene {
   height: 580px;
+  margin-bottom: 90px;
 }
 .welcome-scene .scene-center {
   top: 45%;
 }
 .welcome-scene .mascot-hello {
-  top: calc(45% + 155px);
+  top: calc(45% + 205px);
   bottom: auto;
-  left: calc(50% - 175px);
+  left: calc(50% - 225px);
 }
 .welcome-scene .note-study {
   top: 42px;
@@ -5027,11 +5028,11 @@ main:focus {
   right: 0;
 }
 .welcome-scene .note-schedule {
-  bottom: 55px;
+  bottom: -10px;
   right: 0;
 }
 .welcome-scene .scene-label {
-  bottom: 0;
+  bottom: -70px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .welcome-scene .scene-center > .mascot {
@@ -5096,19 +5097,23 @@ main:focus {
 }
 @media (min-width: 761px) and (max-width: 1200px) {
   .welcome-scene {
-    margin-bottom: 90px;
+    margin-bottom: 215px;
+  }
+  .welcome-scene .mascot-hello {
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
   }
   .welcome-scene .note-schedule {
-    bottom: -25px;
+    bottom: -130px;
   }
   .welcome-scene .scene-label {
-    bottom: -75px;
+    bottom: -190px;
   }
 }
 @media (max-width: 760px) {
   .welcome-scene {
     height: 480px;
-    margin-bottom: 76px;
+    margin-bottom: 190px;
   }
   .welcome-scene .note-study {
     top: 8px;
@@ -5118,14 +5123,14 @@ main:focus {
     display: none;
   }
   .welcome-scene .mascot-hello {
-    top: 346px;
+    top: 386px;
     left: 50%;
     transform: translateX(-50%) rotate(-5deg);
   }
   .welcome-scene .note-schedule {
-    bottom: -24px;
+    bottom: -100px;
   }
   .welcome-scene .scene-label {
-    bottom: -64px;
+    bottom: -165px;
   }
 }
