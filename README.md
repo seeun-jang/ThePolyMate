@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-banner.png" alt="밝은 핑크 톤의 Poly-Mate 3D 로고와 코기 Poly. React, Vite, JavaScript로 만든 여섯 가지 일상 공간과 네 가지 테마." width="100%" />
+  <img src="docs/assets/poly-mate-3d.png" alt="Poly-Mate — 밝은 핑크 톤의 3D 로고와 코기 Poly" width="100%" />
 </p>
 
 <p align="center">
@@ -160,7 +160,7 @@ npm run dev
 
 - 코기와 기존 아이콘: [Freepik / Flaticon](https://www.flaticon.com/authors/freepik)
 - README 3D 브랜드 이미지: 기존 코기 캐릭터를 참고해 AI로 제작. 원본 코기 출처는 위와 같습니다.
-- 소개 배너 구성과 크리스마스 장식: 프로젝트 내 SVG/CSS로 제작.
+- 크리스마스 장식: 프로젝트 내 SVG/CSS로 제작.
 - 투톤 메뉴·카드 아이콘: 프로젝트 내 SVG로 제작
 - 보조 선 아이콘: [Lucide](https://lucide.dev), ISC License
 - 원본 테마 아이콘: Lizel Arina / Flaticon · Isometric 아이콘: vectorsmarket15 / Flaticon
