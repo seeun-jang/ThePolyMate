@@ -1,7 +1,7 @@
 # The Poly-Mate (Warm AI Life Agent)
 
 **한국폴리텍대학 서울정수캠퍼스**  
-**인공지능소프트웨어학과 2601110299 장세은**  
+**인공지능소프트웨어학과 장세은**  
 
 [The Poly-Mate 웹페이지](https://seeun-jang.github.io/ThePolyMate/)
 
